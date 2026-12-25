@@ -7,6 +7,43 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.1.0] - 2026-12-25
+
+### Inputs
+- Every input file is now reported. Empty, binary, damaged or unrecognised files say why they were skipped, and an issues panel lets you filter by errors, warnings or notes, copy the list or save it as CSV.
+- Drag and drop backups, folders, `.zip` archives, a workbook or a diagram onto **Inputs**. Chosen backups show as a list you can edit, and missing ones are named before **Generate Diagram** runs.
+- Inventory workbooks can have title rows above the column names. Missing columns, duplicate names or addresses and invalid addresses are reported.
+- Opening another diagram over one you have edited now asks first and saves a recovery copy.
+- Common problems, such as a file that is open in Visio, are explained in plain words.
+
+### Reading backups
+- DHCP switches are no longer merged into one device, and adding backups keeps a second uplink between two switches.
+- Neighbors on non-Cisco port names, CDP names that carry a serial number and settings in tab-indented configs are no longer lost.
+- Switches are no longer mistaken for PCs, and sites are no longer guessed from part of a longer word.
+
+### Live Discovery
+- Each device says why it failed or that it was only partly read, and **Retry failed devices** asks only those again.
+- Output lines ending in `#` or `>` no longer cut a command short, and a rejected enable secret is reported.
+- New settings for maximum hops, parallel sessions and saving captures. Captures are now kept in your user data folder, with a button to open it.
+- A warning appears when no subnet filter is set.
+- Long replies from a switch take less work to read.
+
+### Export & canvas
+- After a Visio or Draw.io export you see what was written and what was left out, with **Open file** and **Show in folder**.
+- Importing a `.vsdx` or `.drawio` file lists what had to be guessed or left out.
+- <kbd>Ctrl</kbd> + <kbd>S</kbd> saves a project copy and <kbd>Ctrl</kbd> + <kbd>O</kbd> opens a project or diagram.
+- Port-channel markers and device details no longer lag behind your edits.
+- Role images now match whole words in file names, and `$` or `{ }` in device names stay as written in labels.
+- The menu button now sits in the title bar.
+- Visio Creator has a new logo.
+- Live Discovery number fields, Settings, About and Add Device no longer hide or cut off text, Live Discovery fits small windows, and at start the theme button and Settings show the system theme that is in use.
+
+### Linux
+- The Linux packages include `install.sh` and `uninstall.sh`. No root access is needed, and uninstalling keeps your saved data.
+- This release has Windows and Linux downloads. There is no macOS download.
+
+---
+
 ## [1.0.2] - 2026-12-11
 
 ### Desktop Experience

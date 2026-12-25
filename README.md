@@ -1,9 +1,9 @@
-<img src="assets/app.png" alt="Visio Creator" width="80">
+<img src="assets/logo.png" alt="Visio Creator" width="80">
 
 # Visio Creator
 
-[![Version](https://img.shields.io/badge/version-1.0.2-0078D4.svg)](CHANGELOG.md)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555.svg)](#download)
+[![Version](https://img.shields.io/badge/version-1.1.0-0078D4.svg)](CHANGELOG.md)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-555555.svg)](#download)
 [![License](https://img.shields.io/badge/license-Freeware%20EULA-brightgreen.svg)](EULA.txt)
 [![Developer](https://img.shields.io/badge/developer-Yash%20Nalawde-orange.svg)](#author)
 
@@ -22,12 +22,12 @@ Turn saved Cisco and FortiGate CLI backups, or a read-only SSH walk of your CDP/
 <a id="changelog"></a>
 
 > [!NOTE]
-> **What's New in v1.0.2** (11 December 2026)
-> - **Automatic update check:** looks for a new release shortly after launch and shows an **Update** pill in the title bar. Updates come only from the official GitHub release, are checksum-verified, install silently, and relaunch the app.
-> - **Sharper on every display:** automatic high-DPI scaling with `Auto` and `75%`–`125%` presets, a header zoom pill, <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd>, and a navigation pane that collapses on narrow windows.
-> - **Visio diagrams that stay tidy:** connectors keep their right-angle bends when you move shapes in Microsoft Visio, and nearly aligned ports get a clean dogleg instead of a slanted line.
-> - **More reliable discovery:** falls back to LLDP and to `show cdp entry *` on Small Business switches, accepts CIDR subnet filters, and visits each switch once on looped networks.
-> - **Cleaner topology:** `SW-01` and `SW_01` stay separate devices, IP phone links on different switch ports are kept, and terminal control characters never reach diagram labels.
+> **What's New in v1.1.0** (25 December 2026)
+> - **Nothing disappears silently:** every input file is reported, skipped ones say why, and you can drag and drop files onto **Inputs**.
+> - **Better reading of backups:** fixes for devices that were merged, dropped or placed on the wrong site.
+> - **Clearer live discovery:** each failed or partly read device says why, and you can retry only the failed ones.
+> - **Clearer exports:** see what was written and what was left out, then open the file or its folder.
+> - **Linux installer:** install, update and uninstall without root access.
 > - [Read the complete changelog](CHANGELOG.md)
 
 ---
@@ -42,15 +42,29 @@ Each package includes everything the app needs to run. No separate .NET runtime 
 | :--- | :--- | :--- |
 | **Windows** x64 | [Setup wizard](https://github.com/LazyAutomatar/Visio-Creator/releases/latest/download/VisioCreator_Setup.exe) | Run the installer, then open **Visio Creator** from Start. No administrator rights are needed. |
 | **Windows** x64, portable | [Portable ZIP](https://github.com/LazyAutomatar/Visio-Creator/releases/latest/download/VisioCreator-win-x64.zip) | Extract the archive and run `VisioCreator.exe`. |
+| **Linux** | [x64](https://github.com/LazyAutomatar/Visio-Creator/releases/latest/download/VisioCreator-linux-x64.tar.gz) · [ARM64](https://github.com/LazyAutomatar/Visio-Creator/releases/latest/download/VisioCreator-linux-arm64.tar.gz) | Extract the archive and run `./install.sh` ([steps below](#install-on-linux)). |
 
-[All release packages](https://github.com/LazyAutomatar/Visio-Creator/releases)
+[All release packages](https://github.com/LazyAutomatar/Visio-Creator/releases). This release has no macOS download.
+
+### Install on Linux
+
+1. Download `VisioCreator-linux-x64.tar.gz` (or `VisioCreator-linux-arm64.tar.gz`) from the [releases page](https://github.com/LazyAutomatar/Visio-Creator/releases).
+2. Extract the archive and run the installer (no `sudo` required):
+   ```bash
+   tar -xzf VisioCreator-linux-x64.tar.gz
+   cd linux-x64
+   ./install.sh
+   ```
+3. Start the app by running `visiocreator` (or `~/.local/bin/visiocreator` if `~/.local/bin` is not in your `PATH`), or launch **Visio Creator** from your applications menu.
+4. To update, extract the newer archive and run `./install.sh` again; your saved data and settings remain untouched. For ARM64, use the `linux-arm64` names in step 2.
+5. To uninstall without removing your saved data, run `~/.local/share/visio-creator/uninstall.sh` (or `./uninstall.sh` from the extracted folder).
 
 <details>
 <summary><b>System requirements</b></summary>
 
 | Item | Requirement |
 | :--- | :--- |
-| Operating system | Windows 10 or 11 (x64) |
+| Operating system | Windows 10 or 11 (x64), or a Linux x64 / ARM64 desktop session |
 | Display | 1280 × 720 or larger; 100%–175% display scaling is detected automatically |
 | Live discovery | SSH (TCP 22) reachability to the seed switch and a read-only CLI account |
 | Opening the results | Microsoft Visio for `.vsdx`, diagrams.net (desktop or web) for `.drawio`; any image viewer for `.png` |
@@ -58,15 +72,15 @@ Each package includes everything the app needs to run. No separate .NET runtime 
 </details>
 
 <details>
-<summary><b>Check the download and the Windows signature</b></summary>
+<summary><b>Check the download</b></summary>
 
-Each release publishes [`update_manifest.json`](https://github.com/LazyAutomatar/Visio-Creator/releases/latest/download/update_manifest.json) with the installer's SHA-256 checksum and size. To check a download in PowerShell:
+Each release publishes [`update_manifest.json`](https://github.com/LazyAutomatar/Visio-Creator/releases/latest/download/update_manifest.json) with the Windows installer's SHA-256 checksum and size. To check a download in PowerShell:
 
 ```powershell
 Get-FileHash .\VisioCreator_Setup.exe -Algorithm SHA256
 ```
 
-Compare the hash with the `sha256` field in the manifest. The Windows executable and installer carry Yash Nalawde publisher details and a self-signed signature, so Windows may show a SmartScreen or Unknown Publisher warning. After the checksum matches, choose **More info → Run anyway**.
+Compare the hash with the `sha256` field in the manifest. If it does not match, stop and do not run the file. Windows may show an unknown publisher warning for this installer.
 
 </details>
 
@@ -94,7 +108,7 @@ Pick a theme under **Settings → Appearance** or with the title-bar pill. **Sys
   └─────────────────────────┘      └─────────────────────────┘      └─────────────────────────┘
 ```
 
-1. **Load evidence.** In **Inputs & Setup**, select device backups (`.log`, `.txt`, `.cfg`, `.conf`, a folder, or a `.zip`), start **CDP Live Discovery** over read-only SSH, or add an optional inventory workbook (`.xlsx`). You can also import an existing `.drawio`, `.vsdx`, or `.vcproj`.
+1. **Load evidence.** In **Inputs & Setup**, select device backups (`.log`, `.txt`, `.cfg`, `.conf`, a folder, or a `.zip`), start **CDP Live Discovery** over read-only SSH, or add an optional inventory workbook (`.xlsx`). You can also import an existing `.drawio`, `.vsdx`, or `.vcproj`, or drag files and folders onto the page. Files that are skipped or unreadable are listed with the reason.
 2. **Build the diagram.** Click **Generate Diagram**. Neighbor records, both ends of each link, port-channel bundles, and device roles are matched into a tiered diagram.
 3. **Refine.** Drag devices with snap guides, marquee-select to align or bulk-edit roles and locations, add a missing link with <kbd>Ctrl</kbd> + <kbd>L</kbd>, and check where each device came from in the Inspector.
 4. **Export.** Click **Export** for an editable `.vsdx` or `.drawio`, a high-resolution `.png`, or a `.vcproj` project you can reopen later.
@@ -104,7 +118,7 @@ Pick a theme under **Settings → Appearance** or with the title-bar pill. **Sys
 
 ![CDP Live Discovery dialog with seed switch, credentials, traversal options, and discovered device counters](assets/screenshots/live-cdp-discovery.png)
 
-*Enter one or more seed switches and a read-only account. Discovery follows CDP neighbors hop by hop, adds LLDP neighbors on the same ports, and only contacts devices that report switch or router capabilities. Use the subnet filter (`10.10.0.0/16` or a prefix such as `10.10.`) to stay inside your management range.*
+*Enter one or more seed switches and a read-only account. Discovery follows CDP neighbors hop by hop, adds LLDP neighbors on the same ports, and only contacts devices that report switch or router capabilities. Use the subnet filter (`10.10.0.0/16` or a prefix such as `10.10.`) to stay inside your management range; without one, your credentials are tried on every advertised neighbor. Devices that fail show the reason and can be retried on their own.*
 
 </details>
 
@@ -186,6 +200,8 @@ Routers, firewalls, and core switches sit in the top tier. Distribution and acce
 | <kbd>Ctrl</kbd> + <kbd>A</kbd> | Select every visible device |
 | <kbd>Ctrl</kbd> + <kbd>E</kbd> | Edit the selected device or link |
 | <kbd>Ctrl</kbd> + <kbd>L</kbd> | Add a link between two devices |
+| <kbd>Ctrl</kbd> + <kbd>S</kbd> | Save a project copy |
+| <kbd>Ctrl</kbd> + <kbd>O</kbd> | Open a project or diagram |
 | <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd> | Undo or redo moves, additions, deletions, and link edits |
 | <kbd>Delete</kbd> | Remove the selected devices or link |
 | <kbd>Space</kbd> + drag | Pan the canvas |
@@ -241,7 +257,7 @@ Routers, firewalls, and core switches sit in the top tier. Distribution and acce
 
 ## Review changes before upgrading
 
-Open **About & System → Release Changelog & History** to read the installed release notes offline. When the title-bar **Update** pill appears, or after you choose **Check for Updates**, the About page shows the new version and its notes. On Windows, **Download & Install Update** asks you to confirm, downloads the installer, checks it against the published SHA-256 checksum, then installs silently and reopens Visio Creator.
+Open **About & System → Release Changelog & History** to read the installed release notes offline. When the title-bar **Update** pill appears, or after you choose **Check for Updates**, the About page shows the new version and its notes. On Windows, **Download & Install Update** asks you to confirm, downloads the installer, checks it against the published SHA-256 checksum, then installs silently and reopens Visio Creator. On Linux, choose **Browse Releases**, download the matching package and run its `./install.sh` again.
 
 <a id="support"></a>
 
